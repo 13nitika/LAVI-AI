@@ -143,12 +143,22 @@ footer {
   </div>
 
   <div class="input-area">
-    <input id="question"
-      type="text"
-      placeholder="अपना सवाल लिखें...">
+  <input id="question" type="text"
+  placeholder="अपना सवाल लिखें...">
 
-    <button onclick="sendMessage()">भेजें</button>
-  </div>
+  <button onclick="startListening()">🎤</button>
+
+  <button onclick="sendMessage()">भेजें</button>
+</div>
+
+<div style="margin-top:15px">
+  <label>आवाज़ चुनें:</label>
+  <select id="voiceChoice">
+    <option value="female">महिला आवाज़</option>
+    <option value="male">पुरुष आवाज़</option>
+  </select>
+  <button onclick="speakLastReply()">🔊 जवाब सुनें</button>
+</div>
 
   <div class="features">
     <div class="card">🎤<br>Voice Assistant</div>
@@ -164,28 +174,85 @@ footer {
 </footer>
 
 <script>
+let lastReply = "";
+
+function addMessage(text, type) {
+  let chat = document.getElementById("chat");
+  let msg = document.createElement("div");
+
+  msg.className = "message " + type;
+  msg.textContent = text;
+
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+}
+
 function sendMessage() {
   let input = document.getElementById("question");
-  let chat = document.getElementById("chat");
-
   let question = input.value.trim();
 
   if (!question) return;
 
-  let userMessage = document.createElement("div");
-  userMessage.className = "message user";
-  userMessage.textContent = "आप: " + question;
-  chat.appendChild(userMessage);
+  addMessage("आप: " + question, "user");
 
-  let reply = document.createElement("div");
-  reply.className = "message";
-  reply.textContent =
-    "LAVI: आपका सवाल मिल गया है। असली AI सेवा जुड़ने के बाद मैं इसका जवाब दे सकूँगा।";
+  lastReply = "नमस्ते! आपका सवाल मिल गया है। असली AI सेवा जुड़ने के बाद मैं इसका जवाब दे सकूँगा।";
 
-  chat.appendChild(reply);
+  addMessage("LAVI: " + lastReply, "");
 
   input.value = "";
-  chat.scrollTop = chat.scrollHeight;
+}
+
+function startListening() {
+  const Speech =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Speech) {
+    alert("इस ब्राउज़र में आवाज़ पहचानने की सुविधा उपलब्ध नहीं है।");
+    return;
+  }
+
+  let recognition = new Speech();
+
+  recognition.lang = "hi-IN";
+  recognition.continuous = false;
+
+  recognition.onresult = function(event) {
+    document.getElementById("question").value =
+      event.results[0][0].transcript;
+  };
+
+  recognition.onerror = function() {
+    alert("आवाज़ पहचानने में समस्या हुई।");
+  };
+
+  recognition.start();
+}
+
+function speakLastReply() {
+  if (!lastReply) {
+    alert("पहले कोई जवाब प्राप्त करें।");
+    return;
+  }
+
+  let speech = new SpeechSynthesisUtterance(lastReply);
+
+  speech.lang = "hi-IN";
+
+  let voices = speechSynthesis.getVoices();
+  let choice = document.getElementById("voiceChoice").value;
+
+  let hindiVoices = voices.filter(v =>
+    v.lang.toLowerCase().startsWith("hi")
+  );
+
+  if (hindiVoices.length > 0) {
+    speech.voice = hindiVoices[
+      choice === "female" ? 0 : hindiVoices.length - 1
+    ];
+  }
+
+  speechSynthesis.speak(speech);
 }
 </script>
 
