@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAVI AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d1b;
+  color: white;
+}
+
+header {
+  background: #111a30;
+  padding: 22px;
+  text-align: center;
+  border-bottom: 1px solid #263653;
+}
+
+header h1 {
+  color: #58d8ff;
+  font-size: 30px;
+  margin: 0;
+}
+
+header p {
+  color: #b6c4df;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 18px;
+}
+
+.welcome {
+  text-align: center;
+  margin: 35px 0;
+}
+
+.robot {
+  font-size: 65px;
+}
+
+.welcome h2 {
+  color: #58d8ff;
+}
+
+#chat {
+  min-height: 220px;
+  padding: 12px;
+}
+
+.message {
+  padding: 13px;
+  border-radius: 14px;
+  margin: 10px 0;
+  line-height: 1.5;
+  background: #192640;
+}
+
+.user {
+  background: #174e70;
+  text-align: right;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #40516e;
+  background: #111a30;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #12a9dc;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.card {
+  padding: 18px;
+  text-align: center;
+  background: #14213a;
+  border-radius: 14px;
+  border: 1px solid #263653;
+}
+
+footer {
+  text-align: center;
+  color: #8495b5;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🤖 LAVI AI</h1>
+  <p>आपका हिंदी AI सहायक</p>
+</header>
+
+<div class="container">
+
+  <div class="welcome">
+    <div class="robot">🤖</div>
+    <h2>नमस्ते! मैं LAVI हूँ।</h2>
+    <p>आपका स्वागत है। मुझसे कुछ भी पूछिए!</p>
+  </div>
+
+  <div id="chat">
+    <div class="message">
+      LAVI: नमस्ते! मैं आपकी क्या मदद कर सकता हूँ?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input id="question"
+      type="text"
+      placeholder="अपना सवाल लिखें...">
+
+    <button onclick="sendMessage()">भेजें</button>
+  </div>
+
+  <div class="features">
+    <div class="card">🎤<br>Voice Assistant</div>
+    <div class="card">📖<br>Bible Study</div>
+    <div class="card">🎬<br>AI Video</div>
+    <div class="card">⚙️<br>Settings</div>
+  </div>
+
+</div>
+
+<footer>
+  LAVI AI © 2026
+</footer>
+
+<script>
+function sendMessage() {
+  let input = document.getElementById("question");
+  let chat = document.getElementById("chat");
+
+  let question = input.value.trim();
+
+  if (!question) return;
+
+  let userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = "आप: " + question;
+  chat.appendChild(userMessage);
+
+  let reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent =
+    "LAVI: आपका सवाल मिल गया है। असली AI सेवा जुड़ने के बाद मैं इसका जवाब दे सकूँगा।";
+
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
