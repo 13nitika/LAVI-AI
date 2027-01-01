@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LAVI AI</title>
+<title>LAVI AI Film Studio</title>
 
 <style>
 * {
@@ -12,111 +12,133 @@
 
 body {
   margin: 0;
+  background: #080d18;
+  color: #fff;
   font-family: Arial, sans-serif;
-  background: #080d1b;
-  color: white;
 }
 
 header {
-  background: #111a30;
-  padding: 22px;
+  background: #101b30;
+  padding: 20px;
   text-align: center;
   border-bottom: 1px solid #263653;
 }
 
 header h1 {
-  color: #58d8ff;
-  font-size: 30px;
+  color: #55d9ff;
   margin: 0;
+  font-size: 30px;
 }
 
 header p {
-  color: #b6c4df;
+  color: #a9bad5;
 }
 
 .container {
-  max-width: 600px;
+  max-width: 1000px;
   margin: auto;
-  padding: 18px;
-}
-
-.welcome {
-  text-align: center;
-  margin: 35px 0;
-}
-
-.robot {
-  font-size: 65px;
-}
-
-.welcome h2 {
-  color: #58d8ff;
-}
-
-#chat {
-  min-height: 220px;
-  padding: 12px;
-}
-
-.message {
-  padding: 13px;
-  border-radius: 14px;
-  margin: 10px 0;
-  line-height: 1.5;
-  background: #192640;
-}
-
-.user {
-  background: #174e70;
-  text-align: right;
-}
-
-.input-area {
-  display: flex;
-  gap: 8px;
-  margin-top: 15px;
-}
-
-input {
-  min-width: 0;
-  flex: 1;
   padding: 15px;
-  border-radius: 12px;
-  border: 1px solid #40516e;
-  background: #111a30;
-  color: white;
-  font-size: 16px;
 }
 
-button {
-  padding: 13px;
-  border: none;
-  border-radius: 12px;
-  background: #12a9dc;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
+.hero {
+  text-align: center;
+  padding: 30px 10px;
 }
 
-.features {
+.hero h2 {
+  color: #55d9ff;
+}
+
+.grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  margin-top: 25px;
 }
 
 .card {
-  padding: 18px;
-  text-align: center;
   background: #14213a;
+  border: 1px solid #263b5d;
   border-radius: 14px;
-  border: 1px solid #263653;
+  padding: 18px;
+}
+
+.card h3 {
+  color: #55d9ff;
+  margin-top: 0;
+}
+
+.card button,
+.action {
+  background: #079bcf;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #354968;
+  background: #0c1527;
+  color: white;
+  font-size: 15px;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.output {
+  background: #0b1425;
+  border: 1px solid #354968;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.section {
+  margin-top: 25px;
+}
+
+.hidden {
+  display: none;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 0;
+}
+
+nav button {
+  background: #1b2c49;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  white-space: nowrap;
 }
 
 footer {
   text-align: center;
-  color: #8495b5;
+  color: #8394b2;
   padding: 25px;
+}
+
+@media(max-width:550px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -124,137 +146,707 @@ footer {
 <body>
 
 <header>
-  <h1>🤖 LAVI AI</h1>
-  <p>आपका हिंदी AI सहायक</p>
+<h1>🎬 LAVI AI</h1>
+<p>Professional AI Film Studio</p>
 </header>
 
 <div class="container">
 
-  <div class="welcome">
-    <div class="robot">🤖</div>
-    <h2>नमस्ते! मैं LAVI हूँ।</h2>
-    <p>आपका स्वागत है। मुझसे कुछ भी पूछिए!</p>
-  </div>
-
-  <div id="chat">
-    <div class="message">
-      LAVI: नमस्ते! मैं आपकी क्या मदद कर सकता हूँ?
-    </div>
-  </div>
-
-  <div class="input-area">
-  <input id="question" type="text"
-  placeholder="अपना सवाल लिखें...">
-
-  <button onclick="startListening()">🎤</button>
-
-  <button onclick="sendMessage()">भेजें</button>
+<div class="hero">
+<h2>अपनी फिल्म बनाना शुरू करें</h2>
+<p>Story से लेकर Film Planning तक — सब एक जगह।</p>
 </div>
 
-<div style="margin-top:15px">
-  <label>आवाज़ चुनें:</label>
-  <select id="voiceChoice">
-    <option value="female">महिला आवाज़</option>
-    <option value="male">पुरुष आवाज़</option>
-  </select>
-  <button onclick="speakLastReply()">🔊 जवाब सुनें</button>
+<nav>
+<button onclick="showSection('home')">🏠 Home</button>
+<button onclick="showSection('story')">✍️ Story</button>
+<button onclick="showSection('character')">👤 Character</button>
+<button onclick="showSection('scene')">🎥 Scene</button>
+<button onclick="showSection('voice')">🎙️ Voice</button>
+<button onclick="showSection('music')">🎵 Music</button>
+<button onclick="showSection('video')">🎬 Video</button>
+<button onclick="showSection('projects')">💾 Projects</button>
+</nav>
+
+<section id="home">
+<div class="grid">
+
+<div class="card">
+<h3>✍️ Story Studio</h3>
+<p>अपनी फिल्म की कहानी तैयार करें।</p>
+<button onclick="showSection('story')">Open Studio</button>
 </div>
 
-  <div class="features">
-    <div class="card">🎤<br>Voice Assistant</div>
-    <div class="card">📖<br>Bible Study</div>
-    <div class="card">🎬<br>AI Video</div>
-    <div class="card">⚙️<br>Settings</div>
-  </div>
+<div class="card">
+<h3>👤 Character Studio</h3>
+<p>फिल्म के किरदारों की जानकारी बनाएँ।</p>
+<button onclick="showSection('character')">Open Studio</button>
+</div>
+
+<div class="card">
+<h3>🎥 Scene Planner</h3>
+<p>सीन और कैमरा शॉट की योजना बनाएँ।</p>
+<button onclick="showSection('scene')">Open Studio</button>
+</div>
+
+<div class="card">
+<h3>🎙️ Voice Studio</h3>
+<p>टेक्स्ट को डिवाइस की आवाज़ में सुनें।</p>
+<button onclick="showSection('voice')">Open Studio</button>
+</div>
+
+<div class="card">
+<h3>🎵 Music Studio</h3>
+<p>फिल्म के संगीत की योजना बनाएँ।</p>
+<button onclick="showSection('music')">Open Studio</button>
+</div>
+
+<div class="card">
+<h3>🎬 Video Studio</h3>
+<p>AI वीडियो मॉडल के लिए प्रॉम्प्ट बनाएँ।</p>
+<button onclick="showSection('video')">Open Studio</button>
+</div>
+
+</div>
+</section>
+  <section id="story" class="section hidden">
+<div class="card">
+<h3>✍️ AI Story & Script Studio</h3>
+
+<label>फिल्म का नाम</label>
+<input id="filmTitle" placeholder="फिल्म का नाम लिखें">
+
+<label>फिल्म की Genre</label>
+<select id="genre">
+<option>Action</option>
+<option>Adventure</option>
+<option>Drama</option>
+<option>Fantasy</option>
+<option>Science Fiction</option>
+<option>Biblical</option>
+<option>Historical</option>
+<option>Thriller</option>
+</select>
+
+<label>कहानी का विचार</label>
+<textarea id="storyIdea" placeholder="अपनी कहानी का विचार लिखें..."></textarea>
+
+<button class="action" onclick="generateStory()">Create Story</button>
+
+<div id="storyOutput" class="output">
+आपकी कहानी यहाँ दिखाई देगी।
+</div>
+
+<button class="action" onclick="saveText('storyOutput')">
+Save Story
+</button>
+</div>
+</section>
+
+
+<section id="character" class="section hidden">
+<div class="card">
+
+<h3>👤 Character Creator</h3>
+
+<label>Character Name</label>
+<input id="characterName" placeholder="किरदार का नाम">
+
+<label>Character Role</label>
+<select id="characterRole">
+<option>Hero</option>
+<option>Heroine</option>
+<option>Villain</option>
+<option>Supporting Character</option>
+<option>Historical Character</option>
+</select>
+
+<label>Personality</label>
+<textarea id="characterPersonality"
+placeholder="किरदार का स्वभाव लिखें"></textarea>
+
+<label>Background Story</label>
+<textarea id="characterBackground"
+placeholder="किरदार की पिछली कहानी"></textarea>
+
+<label>Appearance Description</label>
+<textarea id="characterAppearance"
+placeholder="किरदार का काल्पनिक रूप और कपड़े"></textarea>
+
+<button class="action" onclick="createCharacter()">
+Create Character Profile
+</button>
+
+<div id="characterOutput" class="output">
+Character Profile यहाँ दिखाई देगा।
+</div>
+
+<button class="action" onclick="saveText('characterOutput')">
+Save Character
+</button>
+
+</div>
+</section>
+
+
+<section id="scene" class="section hidden">
+<div class="card">
+
+<h3>🎥 Scene Planner</h3>
+
+<label>Scene Number</label>
+<input id="sceneNumber" placeholder="Scene 1">
+
+<label>Location</label>
+<input id="sceneLocation" placeholder="जगह का नाम">
+
+<label>Scene Description</label>
+<textarea id="sceneDescription"
+placeholder="इस सीन में क्या होगा?"></textarea>
+
+<label>Camera Style</label>
+<select id="cameraStyle">
+<option>Cinematic Wide Shot</option>
+<option>Close Up</option>
+<option>Medium Shot</option>
+<option>Tracking Shot</option>
+<option>Establishing Shot</option>
+<option>Overhead Shot</option>
+</select>
+
+<label>Lighting</label>
+<select id="sceneLighting">
+<option>Golden Hour</option>
+<option>Moonlight</option>
+<option>Natural Light</option>
+<option>Dramatic Lighting</option>
+<option>Dark Cinematic</option>
+</select>
+
+<button class="action" onclick="createScene()">
+Create Scene Plan
+</button>
+
+<div id="sceneOutput" class="output">
+Scene Plan यहाँ दिखाई देगा।
+</div>
+
+<button class="action" onclick="saveText('sceneOutput')">
+Save Scene
+</button>
+
+</div>
+</section>
+  <section id="voice" class="section hidden">
+<div class="card">
+
+<h3>🎙️ LAVI Voice Studio</h3>
+
+<label>अपना Dialogue लिखें</label>
+<textarea id="voiceText" placeholder="यहाँ डायलॉग लिखें..."></textarea>
+
+<label>Voice Language</label>
+<select id="voiceLanguage">
+<option value="hi-IN">Hindi</option>
+<option value="en-US">English</option>
+<option value="es-ES">Spanish</option>
+</select>
+
+<label>Voice</label>
+<select id="voiceChoice">
+<option value="female">Female Voice</option>
+<option value="male">Male Voice</option>
+</select>
+
+<button class="action" onclick="speakText()">
+🔊 Generate Speech
+</button>
+
+<button class="action" onclick="stopSpeech()">
+Stop Voice
+</button>
+
+</div>
+</section>
+
+
+<section id="music" class="section hidden">
+<div class="card">
+
+<h3>🎵 Film Music Studio</h3>
+
+<label>Music Type</label>
+<select id="musicType">
+<option>Epic Cinematic</option>
+<option>Emotional Piano</option>
+<option>Action Background Music</option>
+<option>Dark Suspense</option>
+<option>Adventure Orchestra</option>
+<option>Biblical / Spiritual</option>
+<option>Romantic Cinematic</option>
+</select>
+
+<label>Music Description</label>
+<textarea id="musicDescription"
+placeholder="कैसा संगीत चाहिए?"></textarea>
+
+<label>Duration</label>
+<select id="musicDuration">
+<option>30 Seconds</option>
+<option>1 Minute</option>
+<option>2 Minutes</option>
+<option>5 Minutes</option>
+</select>
+
+<button class="action" onclick="createMusicPrompt()">
+Create Music Prompt
+</button>
+
+<div id="musicOutput" class="output">
+Music Prompt यहाँ दिखाई देगा।
+</div>
+
+<button class="action" onclick="saveText('musicOutput')">
+Save Music Brief
+</button>
+
+</div>
+</section>
+
+
+<section id="video" class="section hidden">
+<div class="card">
+
+<h3>🎬 AI Video Prompt Studio</h3>
+
+<label>Scene Description</label>
+<textarea id="videoDescription"
+placeholder="वीडियो में क्या दिखना चाहिए?"></textarea>
+
+<label>Visual Style</label>
+<select id="videoStyle">
+<option>Photorealistic Hollywood</option>
+<option>Epic Cinematic</option>
+<option>Historical Film</option>
+<option>Fantasy</option>
+<option>Documentary</option>
+<option>Animation</option>
+</select>
+
+<label>Aspect Ratio</label>
+<select id="videoRatio">
+<option>16:9</option>
+<option>9:16</option>
+<option>1:1</option>
+</select>
+
+<label>Duration</label>
+<select id="videoDuration">
+<option>5 Seconds</option>
+<option>10 Seconds</option>
+<option>15 Seconds</option>
+</select>
+
+<button class="action" onclick="createVideoPrompt()">
+Create Video Prompt
+</button>
+
+<div id="videoOutput" class="output">
+Video Prompt यहाँ दिखाई देगा।
+</div>
+
+<button class="action" onclick="saveText('videoOutput')">
+Save Video Prompt
+</button>
+
+</div>
+</section>
+  <section id="projects" class="section hidden">
+<div class="card">
+<h3>💾 My Film Projects</h3>
+
+<input id="projectName" placeholder="Project का नाम लिखें">
+
+<button class="action" onclick="saveProject()">
+Save Project
+</button>
+
+<div id="projectList" class="output">
+आपके Projects यहाँ दिखाई देंगे।
+</div>
+
+<button class="action" onclick="exportProject()">
+Download Project Data
+</button>
+</div>
+</section>
 
 </div>
 
 <footer>
-  LAVI AI © 2026
+LAVI AI Professional Film Studio © 2027
 </footer>
 
 <script>
-let lastReply = "";
 
-function addMessage(text, type) {
-  let chat = document.getElementById("chat");
-  let msg = document.createElement("div");
+function showSection(id) {
+  document.querySelectorAll(".container > section")
+    .forEach(section => section.classList.add("hidden"));
 
-  msg.className = "message " + type;
-  msg.textContent = text;
+  document.getElementById(id).classList.remove("hidden");
 
-  chat.appendChild(msg);
-  chat.scrollTop = chat.scrollHeight;
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
-function sendMessage() {
-  let input = document.getElementById("question");
-  let question = input.value.trim();
+function generateStory() {
+  let title = document.getElementById("filmTitle").value;
+  let genre = document.getElementById("genre").value;
+  let idea = document.getElementById("storyIdea").value;
 
-  if (!question) return;
-
-  addMessage("आप: " + question, "user");
-
-  lastReply = "नमस्ते! आपका सवाल मिल गया है। असली AI सेवा जुड़ने के बाद मैं इसका जवाब दे सकूँगा।";
-
-  addMessage("LAVI: " + lastReply, "");
-
-  input.value = "";
-}
-
-function startListening() {
-  const Speech =
-    window.SpeechRecognition ||
-    window.webkitSpeechRecognition;
-
-  if (!Speech) {
-    alert("इस ब्राउज़र में आवाज़ पहचानने की सुविधा उपलब्ध नहीं है।");
+  if (!idea.trim()) {
+    alert("कहानी का विचार लिखें।");
     return;
   }
 
-  let recognition = new Speech();
+  let result =
+`FILM TITLE: ${title || "Untitled"}
 
-  recognition.lang = "hi-IN";
-  recognition.continuous = false;
+GENRE: ${genre}
 
-  recognition.onresult = function(event) {
-    document.getElementById("question").value =
-      event.results[0][0].transcript;
-  };
+STORY IDEA:
+${idea}
 
-  recognition.onerror = function() {
-    alert("आवाज़ पहचानने में समस्या हुई।");
-  };
+STORY DEVELOPMENT:
 
-  recognition.start();
+1. OPENING:
+कहानी की दुनिया और मुख्य किरदार का परिचय।
+
+2. INCITING INCIDENT:
+एक महत्वपूर्ण घटना कहानी को आगे बढ़ाती है।
+
+3. MAIN CONFLICT:
+मुख्य किरदार के सामने एक बड़ी चुनौती आती है।
+
+4. CLIMAX:
+कहानी का सबसे महत्वपूर्ण मोड़।
+
+5. ENDING:
+कहानी का निष्कर्ष और अंतिम प्रभाव।
+
+NOTE:
+यह कहानी का शुरुआती ढाँचा है।
+इसे पूरा करने के लिए आगे लेखन और संशोधन करें।`;
+
+  document.getElementById("storyOutput").textContent = result;
 }
 
-function speakLastReply() {
-  if (!lastReply) {
-    alert("पहले कोई जवाब प्राप्त करें।");
+function createCharacter() {
+  let name = document.getElementById("characterName").value;
+  let role = document.getElementById("characterRole").value;
+  let personality = document.getElementById("characterPersonality").value;
+  let background = document.getElementById("characterBackground").value;
+  let appearance = document.getElementById("characterAppearance").value;
+
+  if (!name.trim()) {
+    alert("Character का नाम लिखें।");
     return;
   }
 
-  let speech = new SpeechSynthesisUtterance(lastReply);
+  let result =
+`CHARACTER PROFILE
 
-  speech.lang = "hi-IN";
+NAME: ${name}
+
+ROLE: ${role}
+
+PERSONALITY:
+${personality}
+
+BACKGROUND:
+${background}
+
+APPEARANCE:
+${appearance}
+
+CONTINUITY NOTES:
+इस किरदार की पहचान, कपड़े और कहानी से जुड़ी जानकारी अगले सीन में भी समान रखें।`;
+
+  document.getElementById("characterOutput").textContent = result;
+}
+
+function createScene() {
+  let number = document.getElementById("sceneNumber").value;
+  let location = document.getElementById("sceneLocation").value;
+  let description = document.getElementById("sceneDescription").value;
+  let camera = document.getElementById("cameraStyle").value;
+  let lighting = document.getElementById("sceneLighting").value;
+
+  if (!description.trim()) {
+    alert("Scene Description लिखें।");
+    return;
+  }
+
+  let result =
+`SCENE: ${number || "Scene 1"}
+
+LOCATION:
+${location}
+
+DESCRIPTION:
+${description}
+
+CAMERA:
+${camera}
+
+LIGHTING:
+${lighting}
+
+PRODUCTION NOTES:
+- Character continuity बनाए रखें।
+- Scene के सभी शॉट कहानी से जुड़े हों।
+- Sound और background ambience पर ध्यान दें।`;
+
+  document.getElementById("sceneOutput").textContent = result;
+}
+
+function speakText() {
+  let text = document.getElementById("voiceText").value;
+
+  if (!text.trim()) {
+    alert("पहले Dialogue लिखें।");
+    return;
+  }
+
+  if (!("speechSynthesis" in window)) {
+    alert("इस ब्राउज़र में Voice उपलब्ध नहीं है।");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  let speech = new SpeechSynthesisUtterance(text);
+  speech.lang = document.getElementById("voiceLanguage").value;
 
   let voices = speechSynthesis.getVoices();
-  let choice = document.getElementById("voiceChoice").value;
+  let selected = document.getElementById("voiceChoice").value;
 
-  let hindiVoices = voices.filter(v =>
-    v.lang.toLowerCase().startsWith("hi")
+  let matching = voices.filter(v =>
+    v.lang.toLowerCase().startsWith(
+      speech.lang.substring(0,2).toLowerCase()
+    )
   );
 
-  if (hindiVoices.length > 0) {
-    speech.voice = hindiVoices[
-      choice === "female" ? 0 : hindiVoices.length - 1
-    ];
+  if (matching.length) {
+    speech.voice = selected === "female"
+      ? matching[0]
+      : matching[matching.length - 1];
   }
 
   speechSynthesis.speak(speech);
 }
+
+function stopSpeech() {
+  speechSynthesis.cancel();
+}
+
+function createMusicPrompt() {
+  let type = document.getElementById("musicType").value;
+  let description = document.getElementById("musicDescription").value;
+  let duration = document.getElementById("musicDuration").value;
+
+  let result =
+`CINEMATIC MUSIC BRIEF
+
+STYLE:
+${type}
+
+DESCRIPTION:
+${description}
+
+DURATION:
+${duration}
+
+AUDIO DIRECTION:
+- Professional cinematic sound.
+- Emotional musical progression.
+- Suitable atmosphere for the film.
+- Balanced orchestral arrangement.
+- Clean audio production.
+
+यह Music Brief है, ऑडियो फाइल नहीं।`;
+
+  document.getElementById("musicOutput").textContent = result;
+}
+
+function createVideoPrompt() {
+  let description = document.getElementById("videoDescription").value;
+  let style = document.getElementById("videoStyle").value;
+  let ratio = document.getElementById("videoRatio").value;
+  let duration = document.getElementById("videoDuration").value;
+
+  if (!description.trim()) {
+    alert("Scene Description लिखें।");
+    return;
+  }
+
+  let result =
+`AI VIDEO GENERATION PROMPT
+
+SCENE:
+${description}
+
+VISUAL STYLE:
+${style}
+
+ASPECT RATIO:
+${ratio}
+
+DURATION:
+${duration}
+
+QUALITY DIRECTION:
+- Detailed cinematic environment.
+- Natural lighting.
+- Consistent characters.
+- Smooth camera movement.
+- Realistic visual composition.
+- Professional film atmosphere.
+
+यह Prompt है, तैयार वीडियो नहीं।`;
+
+  document.getElementById("videoOutput").textContent = result;
+}
+
+function saveText(id) {
+  let content = document.getElementById(id).textContent;
+
+  if (!content.trim()) {
+    alert("पहले Content बनाएँ।");
+    return;
+  }
+
+  let blob = new Blob([content], {type:"text/plain;charset=utf-8"});
+  let link = document.createElement("a");
+
+  link.href = URL.createObjectURL(blob);
+  link.download = id + ".txt";
+  link.click();
+
+  URL.revokeObjectURL(link.href);
+}
+
+function getProjects() {
+  try {
+    return JSON.parse(localStorage.getItem("laviProjects")) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveProject() {
+  let name = document.getElementById("projectName").value.trim();
+
+  if (!name) {
+    alert("Project का नाम लिखें।");
+    return;
+  }
+
+  let projects = getProjects();
+
+  projects.push({
+    name:name,
+    date:new Date().toLocaleString(),
+    story:document.getElementById("storyOutput").textContent,
+    character:document.getElementById("characterOutput").textContent,
+    scene:document.getElementById("sceneOutput").textContent,
+    music:document.getElementById("musicOutput").textContent,
+    video:document.getElementById("videoOutput").textContent
+  });
+
+  try {
+    localStorage.setItem("laviProjects", JSON.stringify(projects));
+    document.getElementById("projectName").value = "";
+    renderProjects();
+    alert("Project Save हो गया!");
+  } catch {
+    alert("Storage भर गया है। कुछ पुराने Projects हटाएँ।");
+  }
+}
+
+function renderProjects() {
+  let projects = getProjects();
+
+  let output = document.getElementById("projectList");
+
+  if (!projects.length) {
+    output.textContent = "अभी कोई Project Save नहीं है।";
+    return;
+  }
+
+  output.innerHTML = "";
+
+  projects.forEach((project,index) => {
+    let box = document.createElement("div");
+    box.style.padding = "10px";
+    box.style.borderBottom = "1px solid #354968";
+
+    let heading = document.createElement("strong");
+    heading.textContent = project.name;
+
+    let date = document.createElement("p");
+    date.textContent = project.date;
+
+    let button = document.createElement("button");
+    button.textContent = "Download";
+    button.className = "action";
+
+    button.onclick = () => {
+      let blob = new Blob(
+        [JSON.stringify(project,null,2)],
+        {type:"application/json"}
+      );
+
+      let url = URL.createObjectURL(blob);
+      let a = document.createElement("a");
+      a.href = url;
+      a.download = "LAVI-Project-" + (index+1) + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    box.appendChild(heading);
+    box.appendChild(date);
+    box.appendChild(button);
+    output.appendChild(box);
+  });
+}
+
+function exportProject() {
+  let projects = getProjects();
+
+  if (!projects.length) {
+    alert("पहले Project Save करें।");
+    return;
+  }
+
+  let blob = new Blob(
+    [JSON.stringify(projects,null,2)],
+    {type:"application/json"}
+  );
+
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement("a");
+  a.href = url;
+  a.download = "LAVI-AI-Projects.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+renderProjects();
+
 </script>
 
 </body>
 </html>
+
+  
